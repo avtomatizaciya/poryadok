@@ -73,6 +73,7 @@ const API = 'https://prodazha-programm.valeraslim86.workers.dev', PRODUCT = 'por
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
 // Робокасса возвращает на адрес без параметров: оплату узнаём по InvId и подписи; адрес возврата на магазин один
 if (q.get('Shp_product') === 'sverka') location.replace('../sverka-aktov/' + location.search);
+if (q.get('Shp_product') === 'soccontract') location.replace('https://kalkulyator-soc-kontrakta.github.io/' + location.search);
 const back = q.has('InvId') && q.has('SignatureValue') ? 'ok' : q.get('oplata');
 const okCode = (s) => /^[0-9a-f]{32}$/.test(s);
 const code0 = (q.get('code') || q.get('Shp_code') || '').trim().toLowerCase();
