@@ -40,7 +40,7 @@
 <div aria-live="polite">
 <div id="windows-file">
 <a class="btn p" data-cta href="https://github.com/avtomatizaciya/poryadok/releases/latest/download/Poryadok-Setup.exe">Скачать для Windows</a>
-<p class="note">Windows 10 и 11 · x64 · EXE · 350 МБ<br>30 дней бесплатно, без карты. <a href="#izdatel">Об издателе</a></p>
+<p class="note">Windows 10 и 11 · x64 · версия 1.1 · EXE · 328 МБ<br>30 дней бесплатно, без карты. <a href="#izdatel">Об издателе</a></p>
 <button class="btn g phone send" type="button">Отправить ссылку на компьютер</button>
 </div>
 <p class="note" id="no-build" hidden></p>
@@ -54,8 +54,8 @@
 <!-- installer-check:start -->
 <details id="installer-check" class="wrap" style="margin:18px auto;padding:14px 20px;border:1px solid #8698aa66;border-radius:14px;box-sizing:border-box;width:min(94%,960px);line-height:1.55">
 <summary style="cursor:pointer;font-weight:650">Как проверить установщик</summary>
-<p><a data-scan="local" href="checks/92ce41374a98e1643c11fa8d9fe66f044e311371cf32a6b08581f04ce7368b27.html" target="_blank" rel="noopener noreferrer">Локальная проверка Microsoft Defender · b202612260810</a></p>
-<p><a data-vt-release="b202612260810" href="https://www.virustotal.com/gui/file/92ce41374a98e1643c11fa8d9fe66f044e311371cf32a6b08581f04ce7368b27" target="_blank" rel="noopener noreferrer">Открыть VirusTotal по SHA-256 · b202612260810</a></p>
+<p><a data-scan="local" href="checks/59911a61bdfb5792753ab159155bff111ef0a7d731916655a7d4180d8b524f62.html" target="_blank" rel="noopener noreferrer">Локальная проверка Microsoft Defender · b202612301430</a></p>
+<p><a data-vt-release="b202612301430" href="https://www.virustotal.com/gui/file/59911a61bdfb5792753ab159155bff111ef0a7d731916655a7d4180d8b524f62" target="_blank" rel="noopener noreferrer">Открыть VirusTotal по SHA-256 · b202612301430</a></p>
 <p>Если для этой версии есть отчёт, он откроется по ссылке. Отсутствие отчёта не означает, что файл безопасен.</p>
 <p>Выберите скачанный файл. Браузер вычислит его контрольную сумму SHA-256 на вашем компьютере. Сам файл никуда не отправляется.</p>
 <iframe title="Выбрать установщик" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" loading="lazy" style="display:block;border:0;width:100%;height:202px" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ru&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
@@ -96,7 +96,7 @@ input.onchange=async()=&gt;{
 </div></section>
 
 <section class="f"><div class="wrap"><div class="head"><h2>Имена, по которым всё понятно</h2>
-<p>Программа сама предложит порядок: дата, что это, с кем, номер и сумма. Сначала покажет «было - стало». Проверьте имена до подтверждения. Для первой пробы возьмите копию папки. Если файлы перемещали или заменяли, не используйте автоматическую отмену.</p></div>
+<p>Программа сама предложит порядок: дата, что это, с кем, номер и сумма. Сначала покажет «было - стало». Проверьте имена до подтверждения. Если файл подменили, программа пропустит его. Если старое имя занято, освободите его и повторите отмену.</p></div>
 <div class="ba"><div><span>Было</span><b>Стало</b></div><div><span>document(16).pdf</span><b>2024-09-07 Договор СЕВЕРНЫЙ ВЕТЕР - КОЛОКОЛЬЧИК № 135.pdf</b></div><div><span>document(33).pdf</span><b>2026-04-17 Акт БЫСТРАЯ ДОСТАВКА - КОЛОКОЛЬЧИК № 191, 23 000 руб.pdf</b></div><div><span>Безымянный 10.pdf</span><b>2026-12-21 Счёт СЕВЕРНЫЙ СКЛАД - КОЛОКОЛЬЧИК № 121, 35 327 руб.pdf</b></div><div><span>Безымянный 31.pdf</span><b>2025-01-11 Договор ТЁПЛЫЙ ДОМ - КОЛОКОЛЬЧИК № 177.pdf</b></div></div>
 <p class="note" style="margin:16px 0 26px">В данных со сканов программа уверена меньше: такие имена она помечает «проверьте» и сама не ставит.</p>
 <button class="zoom" type="button" data-full="names.webp" data-cap="Порядок имён можно собрать под себя" aria-label="Увеличить: Порядок имён можно собрать под себя"><picture><source media="(max-width:820px)" srcset="names-m.webp" width="890" height="392"><img src="names-c.webp" width="1956" height="676" alt="Порядок имён можно собрать под себя" loading="lazy"></picture><span>Порядок имён можно собрать под себя<b>Увеличить</b></span></button>
@@ -143,7 +143,9 @@ input.onchange=async()=&gt;{
 </div></form></div></section>
 
 <section class="f faq"><div class="wrap"><h2 style="margin-bottom:24px">Что обычно спрашивают</h2>
-<details id="izdatel" open><summary>Windows пишет, что издатель неизвестен</summary><p>Установщик без подписи издателя. Если Windows предупреждает о риске или вы сомневаетесь в источнике файла, остановите установку и свяжитесь с нами.</p></details>
+<details id="izdatel" open><summary>Windows пишет, что издатель неизвестен</summary><p>Установщик без подписи издателя. Если Windows предупреждает о риске или вы сомневаетесь в источнике файла, остановите установку и свяжитесь с нами.</p><p style="overflow-wrap:anywhere">SHA-256 установщика 1.1<br><code>59911a61bdfb5792753ab159155bff111ef0a7d731916655a7d4180d8b524f62</code></p></details>
+<details><summary>Как программа разложит личные фотографии</summary><p>В разделе «Разложить по полкам» выберите группировку по годам или по дням. Например, для снимка от 14 июля 2025 года появится ярлык в папке «Фото → 2025 → 07 → 14». Если в файле нет даты съёмки, ярлык попадёт в «Дата неясна». Программа читает JPEG и HEIC. Распознанный снимок документа может попасть на полку документов. Оригиналы останутся на месте.</p></details>
+<details><summary>Как выглядит предварительный просмотр</summary><p>PDF и фотографии можно посмотреть в программе. Для DOCX и PPTX версия 1.1 показывает текст без исходной вёрстки. Чтобы увидеть оригинал, откройте файл в его приложении.</p></details>
 <details><summary>Сколько ждать первый раз</summary><p>Дольше всего распознаются сканы и фото: на нашем компьютере около 1,2 секунды на снимок, то есть примерно 20 минут на тысячу. На другом может быть быстрее или медленнее. Ждать конца не нужно: прочитанное ищется сразу.</p></details>
 <details><summary>Что будет через 30 дней</summary><p>Если файлов не больше 1000, пользуйтесь бесплатно дальше. Если больше, всё уже описанное останется и будет искаться, а новые файлы не добавятся, пока не купите лицензию.</p></details>
 <details><summary>Можно поставить на два компьютера</summary><p>Бесплатно - на любое число. Лицензия выдаётся на один компьютер, на второй нужна своя.</p></details>
