@@ -81,7 +81,7 @@
   document.querySelectorAll('.send').forEach((b) => {
     b.onclick = async () => {
       const url = location.origin + location.pathname, was = b.textContent;
-      try { if (navigator.share) { await navigator.share({ title: document.title, url }); return; } } catch (e) { return; }
+      try { if (navigator.share) { await navigator.share({ title: document.title, url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
       try { await navigator.clipboard.writeText(url); b.textContent = 'Ссылка скопирована'; } catch (e) { b.textContent = url; }
       setTimeout(() => { b.textContent = was; }, 4000);
     };
