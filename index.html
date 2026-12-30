@@ -7,7 +7,7 @@
 <meta property="og:image" content="https://avtomatizaciya.github.io/poryadok/og.jpg"><meta property="og:url" content="https://avtomatizaciya.github.io/poryadok/"><meta name="theme-color" content="#0a2540">
 <link rel="icon" href="poryadok.ico"><link rel="stylesheet" href="pokaz.css">
 <style>
-#download [hidden]{display:none!important}
+#download [hidden],#f [hidden],#f.os-unavailable #fields,#f.os-unavailable .plan[data-plan] button{display:none!important}
 @media(max-width:420px){#download .systems label{font-size:14px;padding:6px 3px}}
 #download{scroll-margin-top:82px;min-width:0;margin:0;padding:0;border:0}
 #download legend{font-size:16px;font-weight:600;margin-bottom:10px;padding:0}
@@ -127,10 +127,10 @@ input.onchange=async()=&gt;{
 <form id="f" novalidate style="display:contents">
 <div class="plans" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))">
 <div class="plan">Бесплатно<b>0 ₽</b><p>До 500 файлов в описи. Поиск по содержанию, распознавание сканов, предпросмотр новых имён, папок и фотоальбомов. Без карты и ограничения по времени.</p><a class="btn p pc" href="#download">Выбрать систему</a><button class="btn p phone send" type="button">Отправить ссылку на компьютер</button></div>
-<div class="plan" data-plan="poryadok">Полная версия<b>299 ₽</b><p>Без ограничения числа файлов. Создание полок с ярлыками, переименование по правилу и выгрузка в Excel. Один платёж за один компьютер. Обновления включены.</p><button class="btn" type="button">Купить один раз</button></div>
+<div class="plan" data-plan="poryadok">Полная версия<b>299 ₽</b><p>Без ограничения числа файлов. Создание полок с ярлыками, переименование по правилу и выгрузка в Excel. Один платёж за один компьютер. Обновления включены.</p><button class="btn" type="button">Купить один раз</button><p id="os-order-note" hidden>Лицензия доступна только для Windows. <a href="#download">Выбрать систему</a></p></div>
 </div>
 <div id="fields" class="fields" hidden>
-<div class="w"><h3>Покупка лицензии на один компьютер с Windows</h3><ol><li>В программе откройте «Сервис» - «Снять ограничение» и нажмите «Купить на сайте»: код компьютера впишется сам.</li><li>Оплатите картой или через СБП, чек придёт на почту.</li><li>Скачайте файл лицензии здесь же и выберите его в программе.</li></ol></div>
+<div class="w"><h3>Покупка лицензии на один компьютер с Windows</h3><ol><li>В программе откройте «Сервис» - «Снять ограничение» и нажмите «Разблокировать за 299 ₽»: код компьютера впишется сам.</li><li>Оплатите картой или через СБП, чек придёт на почту.</li><li>Скачайте файл лицензии здесь же и выберите его в программе.</li></ol></div>
 <label class="w">Код компьютера, 32 знака из программы<input class="code" type="text" id="code" maxlength="40" autocomplete="off" spellcheck="false" placeholder="0123456789abcdef0123456789abcdef"></label>
 <label>Почта для чека<input type="email" id="email" maxlength="200" autocomplete="email"></label>
 <label>На кого оформить, необязательно<input type="text" id="who" maxlength="200" placeholder="Организация или ФИО"></label>
@@ -166,6 +166,8 @@ input.onchange=async()=&gt;{
     const os = box.querySelector('input:checked').value;
     file.hidden = os !== 'win';
     note.hidden = !file.hidden;
+    document.getElementById('f').classList.toggle('os-unavailable', file.hidden);
+    document.getElementById('os-order-note').hidden = !file.hidden;
     note.textContent = file.hidden
       ? 'Для ' + (os === 'mac' ? 'macOS' : 'Ubuntu') + ' установщика пока нет. Программа работает только в Windows. Покупать лицензию для этой системы пока не стоит.'
       : '';
@@ -214,7 +216,7 @@ if (preview) {
 
 $('f').addEventListener('submit', async (e) => {
   e.preventDefault();
-  if (preview || $('pay').disabled) return;
+  if (preview || $('pay').disabled || $('windows-file').hidden) return;
   const m = $('msg'); m.className = 'msg'; m.textContent = '';
   const d = { product: 'poryadok', expectedPrice: PRICE, code: $('code').value.trim().toLowerCase(), email: $('email').value.trim(),
               who: $('who').value.trim(), inn: $('inn').value.trim(), agree: $('agree').checked, offerVersion: "cd145ee9f693c346c94ea32a37d308eb09e0855110cdd1033f957747b1a74c70" };
